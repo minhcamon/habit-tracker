@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Habit Tracker</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .form-group { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<h1>🎯 Trạm Theo Dõi Thói Quen</h1>
+
+<div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+    <h3>Thêm thói quen mới</h3>
+    <form th:action="@{/habits/add}" method="post">
+        <div class="form-group">
+            <input type="text" name="name" placeholder="Tên thói quen (VD: Chạy bộ)" required>
+            <input type="number" name="goalPerWeek" placeholder="Mục tiêu/tuần" style="width: 100px;" required>
+            <button type="submit">Thêm ngay</button>
+        </div>
+    </form>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Thói quen</th>
+        <th>Mục tiêu/Tuần</th>
+        <th>Đã làm</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="h : ${habits}">
+        <td th:text="${h.name}"></td>
+        <td th:text="${h.goalPerWeek}"></td>
+        <td th:text="${h.logs != null ? h.logs.size() : 0} + ' lần'"></td>
+        <td>
+            <form th:action="@{/habits/{id}/log(id=${h.id})}" method="post" style="display:inline;">
+                <button type="submit">✅ Check-in</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
